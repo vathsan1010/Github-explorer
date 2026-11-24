@@ -1,9 +1,10 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams,useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getUser, getUserRepos } from "../api/github";
 
 function ProfilePage() {
   const { username } = useParams();
+  const navigate =  useNavigate()
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["user", username],
@@ -17,17 +18,15 @@ function ProfilePage() {
     isLoading: repoLoading,
     error: repoError,
   } = useQuery({
-    queryKey: ["repo", username],
+    queryKey: ["repos", username],
     queryFn: () => getUserRepos(username!),
     enabled: !!username,
     staleTime: 5 * 60 * 1000,
   });
 
-  console.log("repo", repoData);
-
   return (
     <div>
-      <Link to="/">Back to search</Link>
+      <button onClick={() => navigate(-1)}>Back to search</button>
 
       {isLoading && <p>Loading...</p>}
       {error && <p>{error.message}</p>}
@@ -50,11 +49,26 @@ function ProfilePage() {
       <div>
         {repoLoading && <p>Repo Loading...</p>}
         {repoError && <p>{repoError.message}</p>}
+        {!repoLoading && !repoError && repoData?.length === 0 && (
+          <p>No public repositories.</p>
+        )}
 
         {repoData?.map((repo) => {
           return (
             <div key={repo.id}>
-              <h3>{repo.name}</h3>
+              <h3>{repo.full_name}</h3>
+
+              {repo.description && <p>{repo.description}</p>}
+
+              {repo.language && <p>Language: {repo.language}</p>}
+
+              <p>Stars: {repo.stargazers_count}</p>
+
+              <p>Forks: {repo.forks_count}</p>
+
+              <a href={repo.html_url} target="_blank" rel="noreferrer">
+                View Repository
+              </a>
             </div>
           );
         })}

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { searchUsers } from "../api/github";
-import { Link } from "react-router-dom";
+import { Link,useSearchParams } from "react-router-dom";
 
 function SearchPage() {
-  const [query, setQuery] = useState<string>("");
-  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchTerm = searchParams.get("q") ?? "";
+  const [query, setQuery] = useState<string>(searchTerm);
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["users", searchTerm],
@@ -16,7 +17,7 @@ function SearchPage() {
 
   const handleSearch = () => {
     if (query.trim() === "") return;
-    setSearchTerm(query);
+    setSearchParams({ q: query.trim() });
   };
   return (
     <div>
