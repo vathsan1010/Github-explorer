@@ -2,14 +2,12 @@
 
 Search GitHub users, browse their repositories, inspect a repository's details and language breakdown, and bookmark the profiles you want to come back to. Built with React, TypeScript and the public GitHub REST API.
 
-**Live demo:** https://YOUR-APP.vercel.app
-**Source:** https://github.com/YOUR-USERNAME/git-explorer
+**Live demo:** https://github-explorerr.vercel.app/
+**Source:** https://github.com/vathsan1010/Github-explorer
 
-![Search page](screenshots/search.png)
+![Search page](./public/searchPage.jpeg)
 
-| Profile | Repository |
-|---|---|
-| ![Profile page](screenshots/profile.png) | ![Repository page](screenshots/repo.png) |
+
 
 ## Features
 
