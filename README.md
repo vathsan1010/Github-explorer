@@ -31,7 +31,7 @@ Search GitHub users, browse their repositories, inspect a repository's details a
 ## Getting started
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/git-explorer.git
+git clone https://github.com/vathsan1010/Github-explorer.git
 cd git-explorer
 npm install
 npm run dev
